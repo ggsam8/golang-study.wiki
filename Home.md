@@ -5,7 +5,9 @@ In an era of Kubernetes and container-based applications, it is very important t
 Following technologies for developing/deploying Go Application:
 
 1. minikube v1.17.1 on Fedora 33
+
 2. Docker/Podman
+
 3. Visual Studio Code 1.51.1
 
 ## Step 1
