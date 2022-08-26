@@ -15,20 +15,20 @@ Create a file firstGoInKubernetes.go with the following content. This is a simpl
 
 Go
 
-# # package main
-# # import (
-# # "fmt"
-# # "log"
-# # "net/http"
-# # )
-# # func main() {
-# # http.HandleFunc("/", handlerFunc)
-# # log.Fatal(http.ListenAndServe("0.0.0.0:9090", nil))
-# # }
-# # func handlerFunc(w http.ResponseWriter, r *http.Request) {
-# # log.Printf("Ping from %s", r.RemoteAddr)
-# # fmt.Fprintln(w, "Hello, WebServer is listening on  9090")
-# # }
+1. package main
+1. import (
+1. "fmt"
+1. "log"
+1. "net/http"
+1. )
+1. func main() {
+1. http.HandleFunc("/", handlerFunc)
+1. log.Fatal(http.ListenAndServe("0.0.0.0:9090", nil))
+1. }
+1. func handlerFunc(w http.ResponseWriter, r *http.Request) {
+1. log.Printf("Ping from %s", r.RemoteAddr)
+1. fmt.Fprintln(w, "Hello, WebServer is listening on  9090")
+1. }
 
 ## Step 2
 Before creating a podman/docker image, let us first test this application is ok or not:
