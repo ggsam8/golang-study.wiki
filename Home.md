@@ -35,7 +35,7 @@ Before creating a podman/docker image, let us first test this application is ok 
 
 ### Shell
 1. $ go run firstGoInKubernetes.go
-1. # in different terminal
+1. in different terminal
 1. $ curl http://0.0.0.0:9090
 1. Hello, WebServer is listening on  9090
 
