@@ -64,11 +64,11 @@ Start minikube. I am using the profile Go-POC. Also, point docker context to min
 
 ### Shell
 
-1. #start minikube
-1. $ minikube start -p Go-POC
-1. # point docker registry to minikube's with Go-POC profile
-1. $ eval $(minikube -p Go-POC docker-env)
-1. # check if docker registry is correctly set
+1. $ start minikube
+1. minikube start -p Go-POC
+1. $point docker registry to minikube's with Go-POC profile
+1. eval $(minikube -p Go-POC docker-env)
+1. $check if docker registry is correctly set
 1. $ minikube -p Go-POC ip
 1. 192.168.39.21
 1. $ docker context ls
@@ -121,11 +121,11 @@ Access Service:
 
 ### Shell
 
-1. # check minikube IP. This is IP of node where NodePort is exposed.
-1. $ minikube ip -p Go-POC
+1. $ check minikube IP. This is IP of node where NodePort is exposed.
+1. minikube ip -p Go-POC
 1. 192.168.39.21
 
-1. $ kubectl get svc
+1. kubectl get svc
 1. NAME         TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
 1. go-service   NodePort   10.99.180.230   <none>        9090:31614/TCP   17m
 1. $ curl http://192.168.39.21:31614
@@ -144,15 +144,10 @@ Further Troubleshooting: Check the content of the docker image to find if Go bin
 
 1. $ docker ps |grep firstGo
 1. CONTAINER ID        IMAGE                  COMMAND                  CREATED             STATUS              PORTS               NAMES
-
-1. 69c0567525f4        79950e6f3c45           "/deploy/firstGoImage"   31 minutes ago      Up 31 minutes                           k8s_first-go-image_gofirstimage-fd8879bdd-zkdbj_goproject_c6764971-fbaa-4f7c-bbc9-7c41e156d968_0
-
+1. 69c0567525f4        79950e6f3c45           "/deploy/firstGoImage"   31 minutes ago      Up 31 minutes                k8s_first-go-image_gofirstimage-fd8879bdd-zkdbj_goproject_c6764971-fbaa-4f7c-bbc9-7c41e156d968_0
 1. $ docker export -o image.tar 69c0567525f4
-
 1. $ tar xvf image.tar
-
 1. $ cd deploy/
-
 1. $ ls -ltr
 1. total 6248
 1. -rwxrwxr-x. 1 chandrashekhar chandrashekhar 6393972 Feb 21 22:50 firstGoImage
